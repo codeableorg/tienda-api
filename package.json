@@ -4,7 +4,8 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "dev": "node --watch ./app.ts"
+    "dev": "node --watch --env-file=.env src/app.ts",
+    "db:setup": "node --env-file=.env db/setup.ts"
   },
   "keywords": [],
   "author": "Carlos Rodriguez <carlos15erh@gmail.com>",
