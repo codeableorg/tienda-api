@@ -1,10 +1,13 @@
 import express from 'express';
-import { pool } from './db.ts';
 import { productRouter } from './products/product.routes.ts';
+import { errorHandler, notFountHandler } from './errors/errorHandler.ts';
 
 const app = express();
 
 app.use('/products', productRouter);
+
+app.use(notFountHandler);
+app.use(errorHandler);
 
 app.listen(3000, (error) => {
   if (error) throw error;
