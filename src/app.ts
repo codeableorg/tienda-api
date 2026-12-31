@@ -1,8 +1,11 @@
+import cors from 'cors';
 import express from 'express';
 import { productRouter } from './products/product.routes.ts';
 import { errorHandler, notFountHandler } from './errors/errorHandler.ts';
 
 const app = express();
+
+app.use(cors({ origin: 'http://localhost:5173' }));
 
 app.use('/products', productRouter);
 
