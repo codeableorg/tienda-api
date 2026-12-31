@@ -5,7 +5,14 @@ import { errorHandler, notFountHandler } from './errors/errorHandler.ts';
 
 const app = express();
 
-app.use(cors({ origin: 'http://localhost:5173' }));
+app.use(
+  cors({
+    origin: [
+      'http://localhost:5173',
+      'https://tienda-web.carlos15erh.workers.dev'
+    ]
+  })
+);
 
 app.use('/products', productRouter);
 
