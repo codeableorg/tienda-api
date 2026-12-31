@@ -5,12 +5,14 @@ import { errorHandler, notFountHandler } from './errors/errorHandler.ts';
 
 const app = express();
 
+const origin = (process.env.CORS_ORIGINS ?? '')
+  .split(',')
+  .map((origin) => origin.trim())
+  .filter(Boolean);
+
 app.use(
   cors({
-    origin: [
-      'http://localhost:5173',
-      'https://tienda-web.carlos15erh.workers.dev'
-    ]
+    origin
   })
 );
 
